@@ -2411,21 +2411,27 @@
 
     // Initialisation Firebase si la configuration est fournie par l'environnement
     try {
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db   = getFirestore(app);
-        firebaseReady = true;
+      const firebaseConfig = {
+        apiKey: "AIzaSyC0XvbbCpyZYwf4iZR1TPxhZcYwSEayrp8",
+        authDomain: "comptes-193f1.firebaseapp.com",
+        databaseURL: "https://comptes-193f1-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "comptes-193f1",
+        storageBucket: "comptes-193f1.firebasestorage.app",
+        messagingSenderId: "847998379691",
+        appId: "1:847998379691:web:fb8cd194f5daeb5fe7b9ee"
+      };
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db   = getFirestore(app);
+      firebaseReady = true;
 
-        onAuthStateChanged(auth, async (user) => {
-          currentUser = user || null;
-          updateAuthUI(currentUser);
-          if (currentUser) {
-            await loadFromCloudOrMigrate(currentUser);
-          }
-        });
-      }
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user || null;
+        updateAuthUI(currentUser);
+        if (currentUser) {
+          await loadFromCloudOrMigrate(currentUser);
+        }
+      });
     } catch (e) {
       console.warn('Firebase non initialisé:', e);
     }
